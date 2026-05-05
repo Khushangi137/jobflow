@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPortal - Find Jobs in India</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">
+        <i class="fas fa-briefcase"></i> JobFlow
+    </div>
+    <div class="nav-buttons" id="authButtons">
+        <button class="btn-login" onclick="showLogin()">Login</button>
+        <button class="btn-signup" onclick="showSignup()">Sign Up</button>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Find Your Dream Job 🇮🇳</h1>
+    <p>Thousands of jobs from top companies in India</p>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Job title, skills, or company">
+        <input type="text" id="locationInput" placeholder="Location">
+        <button onclick="searchJobs()"><i class="fas fa-search"></i> Search</button>
+    </div>
+
+</div>
+
+<div class="categories">
+    <h2 class="section-title">Popular Categories</h2>
+    <div class="category-grid">
+        <div class="category-card" onclick="filterByCategory('IT')"><i class="fas fa-code"></i><br>IT</div>
+        <div class="category-card" onclick="filterByCategory('Teaching')"><i class="fas fa-chalkboard"></i><br>Teaching</div>
+        <div class="category-card" onclick="filterByCategory('HR')"><i class="fas fa-users"></i><br>HR</div>
+        <div class="category-card" onclick="filterByCategory('Management')"><i class="fas fa-chart-line"></i><br>Management</div>
+        <div class="category-card" onclick="filterByCategory('Sales')"><i class="fas fa-handshake"></i><br>Sales</div>
+        <div class="category-card" onclick="filterByCategory('Remote')"><i class="fas fa-globe"></i><br>Remote</div>
+    </div>
+</div>
+
+<div class="jobs-section">
+    <h2 class="section-title">Latest Jobs</h2>
+    <div class="jobs-grid" id="jobsGrid"></div>
+</div>
+
+<!-- Applications Page -->
+<div id="myApplicationsPage" style="display: none;">
+    <div class="my-applications-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 class="section-title" style="margin-bottom: 0;"> My Applications</h2>
+            <button onclick="closeMyApplications()" class="btn-close">Close</button>
+        </div>
+        <div id="applicationsList"></div>
+    </div>
+</div>
+
+<!-- Login -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="doLogin()" class="btn-primary">Login</button>
+        <button onclick="closeModal('loginModal')" class="btn-secondary">Cancel</button>
+    </div>
+</div>
+
+<!-- Signup -->
+<div id="signupModal" class="modal">
+    <div class="modal-content">
+        <h2>Create Account</h2>
+        <input type="text" id="signupName" placeholder="Full Name">
+        <input type="email" id="signupEmail" placeholder="Email">
+        <input type="password" id="signupPassword" placeholder="Password">
+        <input type="tel" id="signupPhone" placeholder="Phone (10 digits)">
+        <button onclick="doSignup()" class="btn-primary">Sign Up</button>
+        <button onclick="closeModal('signupModal')" class="btn-secondary">Cancel</button>
+    </div>
+</div>
+
+<!-- Apply -->
+<div id="applyModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <h2>Apply for Job</h2>
+        <div id="applyJobInfo" class="job-info-box"></div>
+        <input type="text" id="applicantName" placeholder="Full Name">
+        <input type="email" id="applicantEmail" placeholder="Email Address">
+        <input type="tel" id="applicantPhone" placeholder="Phone Number (10 digits only)">
+        <textarea id="coverLetter" rows="3" placeholder="Why do you want this job? (Optional)"></textarea>
+        <button onclick="submitApplication()" class="btn-submit">Submit Application</button>
+        <button onclick="closeModal('applyModal')" class="btn-secondary">Cancel</button>
+    </div>
+</div>
+
+<!-- Success -->
+<div id="successModal" class="modal">
+    <div class="modal-content" style="text-align: center;">
+        <i class="fas fa-check-circle" style="font-size: 60px; color: #28a745;"></i>
+        <h2>Application Submitted!</h2>
+        <p id="successMsg"></p>
+        <button onclick="closeModal('successModal')" class="btn-primary">OK</button>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
